@@ -43,4 +43,6 @@ jobs:
           echo "SCAN_NAME: " $SCAN_NAME
           echo "CONTAINER_NAME: " $CONTAINER_NAME
           echo "CONTAINER_TAG: " $CONTAINER_TAG
-          echo "$(uname -s | tr '[:upper:]' '[:lower:]')"
+          # echo "$(uname -s | tr '[:upper:]' '[:lower:]')"
+          OPSYS="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          echo "OPSYS: " $OPSYS
