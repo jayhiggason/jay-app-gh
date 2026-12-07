@@ -23,6 +23,8 @@ jobs:
     env:
       REPO_NAME: ${{ github.repository }}
       BRANCH_NAME: ${{ github.ref_name }}
+      SEG_ID: DT
+      SCAN_NAME: $DT-$REPO_NAME
       UPWIND_CLIENT_ID: ${{ secrets.UPWIND_CLIENT_ID }}
       UPWIND_CLIENT_SECRET: ${{ secrets.UPWIND_CLIENT_SECRET }}
 
@@ -39,3 +41,5 @@ jobs:
         run: |
           echo "REPO_NAME: " $REPO_NAME
           echo "BRANCH_NAME: " $BRANCH_NAME
+          echo "SEG_ID: " $SEG_ID
+          echo "SCAN_NAME: " $SCAN_NAME
