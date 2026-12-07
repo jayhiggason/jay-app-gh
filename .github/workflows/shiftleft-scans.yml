@@ -43,6 +43,7 @@ jobs:
           echo "SCAN_NAME: " $SCAN_NAME
           echo "CONTAINER_NAME: " $CONTAINER_NAME
           echo "CONTAINER_TAG: " $CONTAINER_TAG
-          # echo "$(uname -s | tr '[:upper:]' '[:lower:]')"
           OPSYS="$(uname -s | tr '[:upper:]' '[:lower:]')"
           echo "OPSYS: " $OPSYS
+          OPSYSARCH="$([ "$(uname -m)" = "x86_64" ] && echo amd64 || echo arm64)"
+          echo "OPSYSARCH: " $OPSYSARCH
