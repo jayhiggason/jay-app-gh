@@ -63,6 +63,7 @@ jobs:
       - name: Upwind CLI File Scan
         run: |
           SCAN_NAME=$SEG_ID-$REPO_NAME
+          ls -ralt $GITHUB_WORKSPACE
           $RUNNER_TEMP/shiftleft file \
           --filename=$GITHUB_WORKSPACE \
           --upwind-client-id="$UPWIND_CLIENT_ID" \
