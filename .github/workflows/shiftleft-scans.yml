@@ -59,4 +59,26 @@ jobs:
           curl -fS -L "https://releases.upwind.io/shiftleft/stable/$OPSYS/$OPSYSARCH/shiftleft-$OPSYS-$OPSYSARCH" -o shiftleft
           chmod +x shiftleft
           $RUNNER_TEMP/shiftleft version
+
+      - name: Upwind CLI File Scan
+        run: |
+          SCAN_NAME=$SEG_ID-$REPO_NAME
+          $RUNNER_TEMP/shiftleft file \
+          --filename=$GITHUB_WORKSPACE
+          --upwind-client-id="$UPWIND_CLIENT_ID" \
+          --upwind-client-secret="$UPWIND_CLIENT_SECRET" \
+          --branch=$BRANCH_NAME \
+          --full-details \
+          --iac-parallelism=2 \
+          --job-name=$SCAN_NAME \
+          --repository="$REPO_NAME" \
+          --scan-iac=true \
+          --scan-sast=true \
+          --scan-secrets=true \
+          --scan-sca=false \
+          --max-severity="MEDIUM" \
+          --fail-on-scan-error \
+          --block-on=deploy_with_caution
+
           
+      
