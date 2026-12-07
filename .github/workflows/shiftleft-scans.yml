@@ -23,9 +23,8 @@ jobs:
     env:
       REPO_NAME: $GITHUB_REPOSITORY
       BRANCH_NAME: $GITHUB_REF_NAME
-      # UPWIND_CLIENT_ID: ${{ UPWIND_CLIENT_ID }}
-      # UPWIND_CLIENT_SECRET: ${{ UPWIND_CLIENT_SECRET }}
-
+      UPWIND_CLIENT_ID: ${{ secrets.UPWIND_CLIENT_ID }}
+      UPWIND_CLIENT_SECRET: ${{ secrets.UPWIND_CLIENT_SECRET }}
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -38,5 +37,5 @@ jobs:
 
       - name: Display Job Variables
         run: |
-          echo "REPO_NAME: $REPO_NAME"
-          echo "BRANCH_NAME: $BRANCH_NAME"
+          echo "REPO_NAME: " $REPO_NAME
+          echo "BRANCH_NAME: " $BRANCH_NAME
