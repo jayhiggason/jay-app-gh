@@ -24,7 +24,6 @@ jobs:
       REPO_NAME: ${{ github.repository }}
       BRANCH_NAME: ${{ github.ref_name }}
       SEG_ID: DT
-      SCAN_NAME: ${{ env.SEG_ID }}
       UPWIND_CLIENT_ID: ${{ secrets.UPWIND_CLIENT_ID }}
       UPWIND_CLIENT_SECRET: ${{ secrets.UPWIND_CLIENT_SECRET }}
 
@@ -33,13 +32,10 @@ jobs:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v7
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello, world!
-
       - name: Display Job Variables
         run: |
           echo "REPO_NAME: " $REPO_NAME
           echo "BRANCH_NAME: " $BRANCH_NAME
           echo "SEG_ID: " $SEG_ID
+          SCAN_NAME=$SEG_ID-$REPO_NAME
           echo "SCAN_NAME: " $SCAN_NAME
