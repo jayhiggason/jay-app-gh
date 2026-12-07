@@ -1,0 +1,65 @@
+{
+  "_links": {
+    "root": {
+      "href": "/"
+    },
+    "self": {
+      "href": "/scans/fe70fad7-da4c-4c31-954b-844f2380d031/findings"
+    },
+    "help": {
+      "href": "https://help.veracode.com/reader/tS9CaFwL4_lbIEWWomsJoA/ovfZGgu96UINQxIuTqRDwg"
+    }
+  },
+  "scan_id": "fe70fad7-da4c-4c31-954b-844f2380d031",
+  "scan_status": "SUCCESS",
+  "message": "Scan successful. Results size: 6080 bytes",
+  "modules": [
+    "application.zip.aes_virtualjar.veracodegen.jar",
+    "jay-app-1.0.war",
+    "jay-app-1.0.war"
+  ],
+  "modules_count": 3,
+  "findings": [
+    {
+      "title": "java.lang.Runtime.exec",
+      "issue_id": 1003,
+      "gob": "B",
+      "severity": 5,
+      "issue_type_id": "taint",
+      "issue_type": "Improper Neutralization of Special Elements used in an OS Command (\u0027OS Command Injection\u0027)",
+      "cwe_id": "78",
+      "display_text": "\u003cspan\u003eThis call to java.lang.Runtime.exec() contains a command injection flaw.  The argument to the function is constructed using untrusted input.  If an attacker is allowed to specify all or part of the command, it may be possible to execute commands on the server with the privileges of the executing process.  The level of exposure depends on the effectiveness of input validation routines, if any. The first argument to exec() contains tainted data from the variable cmd_in. The tainted data originated from an earlier call to com.jayco.app.RceTestInp.main.\u003c/span\u003e \u003cspan\u003eValidate all untrusted input to ensure that it conforms to the expected format, using centralized data validation routines when possible.  When using blocklists, be sure that the sanitizing routine performs a sufficient number of iterations to remove all instances of disallowed characters.  Most APIs that execute system commands also have a \"safe\" version of the method that takes an array of strings as input rather than a single string, which protects against some forms of command injection.\u003c/span\u003e \u003cspan\u003eReferences: \u003ca href\u003d\"https://cwe.mitre.org/data/definitions/78.html\"\u003eCWE\u003c/a\u003e \u003ca href\u003d\"https://owasp.org/www-community/attacks/Command_Injection\"\u003eOWASP\u003c/a\u003e\u003c/span\u003e",
+      "files": {
+        "source_file": {
+          "file": "com/jayco/app/rce_test_inp.java",
+          "line": 14,
+          "function_name": "main",
+          "qualified_function_name": "com.jayco.app.RceTestInp.main",
+          "function_prototype": "void main(java.lang.String  [])",
+          "scope": "com.jayco.app.RceTestInp"
+        }
+      },
+      "flaw_match": {
+        "procedure_hash": "380210840",
+        "prototype_hash": "907841530",
+        "flaw_hash": "3392777041",
+        "flaw_hash_count": 1,
+        "flaw_hash_ordinal": 1,
+        "cause_hash": "1176028798",
+        "cause_hash_count": 1,
+        "cause_hash_ordinal": 1,
+        "cause_hash2": "1522093433",
+        "cause_hash2_ordinal": "5"
+      },
+      "stack_dumps": {
+        "stack_dump": [
+          {}
+        ]
+      },
+      "flaw_details_link": "https://downloads.veracode.com/securityscan/cwe/v4/java/78.html"
+    }
+  ],
+  "selected_modules": [],
+  "pipeline_scan": "23.9.0-0",
+  "dev_stage": "DEVELOPMENT"
+}

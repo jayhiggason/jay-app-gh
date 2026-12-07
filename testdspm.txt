@@ -1,0 +1,9 @@
+social security:  111-22-9321
+john doe
+500 north michigan ave
+Chicago IL 60610
+312-555-1212
+johndoe@gmail.com
+White 
+Male
+religion: Catholic
