@@ -79,5 +79,4 @@ jobs:
           --max-severity="MEDIUM" \
           --fail-on-scan-error \
           --block-on=deploy_with_caution
-
-         RC=${?}
+        RC=${?}
