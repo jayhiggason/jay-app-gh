@@ -26,6 +26,7 @@ jobs:
       SEG_ID: DT
       UPWIND_CLIENT_ID: ${{ secrets.UPWIND_CLIENT_ID }}
       UPWIND_CLIENT_SECRET: ${{ secrets.UPWIND_CLIENT_SECRET }}
+      CONTAINER_NAME: "jhiggason/jay-demo"
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -39,3 +40,4 @@ jobs:
           echo "SEG_ID: " $SEG_ID
           SCAN_NAME=$SEG_ID-$REPO_NAME
           echo "SCAN_NAME: " $SCAN_NAME
+          echo "CONTAINER_NAME: " $CONTAINER_NAME
