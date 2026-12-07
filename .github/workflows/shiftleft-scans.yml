@@ -24,7 +24,7 @@ jobs:
       REPO_NAME: ${{ github.repository }}
       BRANCH_NAME: ${{ github.ref_name }}
       SEG_ID: DT
-      SCAN_NAME: $DT-$REPO_NAME
+      SCAN_NAME: ${{ vars.SEG_ID }} - $ {{ vars.REPO_NAME }}
       UPWIND_CLIENT_ID: ${{ secrets.UPWIND_CLIENT_ID }}
       UPWIND_CLIENT_SECRET: ${{ secrets.UPWIND_CLIENT_SECRET }}
 
