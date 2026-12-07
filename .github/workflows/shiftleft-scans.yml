@@ -39,10 +39,13 @@ jobs:
           echo "REPO_NAME: " $REPO_NAME
           echo "BRANCH_NAME: " $BRANCH_NAME
           echo "SEG_ID: " $SEG_ID
-          SCAN_NAME=$SEG_ID-$REPO_NAME
-          echo "SCAN_NAME: " $SCAN_NAME
           echo "CONTAINER_NAME: " $CONTAINER_NAME
           echo "CONTAINER_TAG: " $CONTAINER_TAG
+
+      - name: Display Step Variables
+        run: |
+          SCAN_NAME=$SEG_ID-$REPO_NAME
+          echo "SCAN_NAME: " $SCAN_NAME
           OPSYS="$(uname -s | tr '[:upper:]' '[:lower:]')"
           echo "OPSYS: " $OPSYS
           OPSYSARCH="$([ "$(uname -m)" = "x86_64" ] && echo amd64 || echo arm64)"
