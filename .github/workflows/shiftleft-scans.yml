@@ -56,7 +56,7 @@ jobs:
           OPSYS="$(uname -s | tr '[:upper:]' '[:lower:]')"
           OPSYSARCH="$([ "$(uname -m)" = "x86_64" ] && echo amd64 || echo arm64)"
           cd $RUNNER_TEMP
-          curl -fS -L "https://releases.upwind.io/shiftleft/stable/$(OPSYS)/$(OPSYSARCH)/shiftleft-$(OPSYS)-$(OPSYSARCH)" -o shiftleft
+          curl -fS -L "https://releases.upwind.io/shiftleft/stable/$OPSYS/$OPSYSARCH/shiftleft-$OPSYS-$OPSYSARCH" -o shiftleft
           chmod +x shiftleft
           $RUNNER_TEMP/shiftleft version
           
