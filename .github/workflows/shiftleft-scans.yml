@@ -64,7 +64,7 @@ jobs:
         run: |
           SCAN_NAME=$SEG_ID-$REPO_NAME
           $RUNNER_TEMP/shiftleft file \
-          --filename=$GITHUB_WORKSPACE
+          --filename=$GITHUB_WORKSPACE \
           --upwind-client-id="$UPWIND_CLIENT_ID" \
           --upwind-client-secret="$UPWIND_CLIENT_SECRET" \
           --branch=$BRANCH_NAME \
@@ -79,6 +79,3 @@ jobs:
           --max-severity="MEDIUM" \
           --fail-on-scan-error \
           --block-on=deploy_with_caution
-
-          
-      
