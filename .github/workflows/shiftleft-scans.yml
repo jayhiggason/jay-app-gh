@@ -122,3 +122,13 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ secrets.DOCKER_USER_NAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Push Container Image to Registry
+        run: |
+          docker images --no-trunc
+          echo "CONTAINER_NAME to push: $CONTAINER_NAME"
+          echo "CONTAINER_TAG: $CONTAINER_TAG"
+          docker push $CONTAINER_NAME:$CONTAINER_TAG
+
+          RC=${?}
+          echo "Docker Push returned RC=${RC}" 
