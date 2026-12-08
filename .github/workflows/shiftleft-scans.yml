@@ -23,6 +23,7 @@ jobs:
     env:
       REPO_NAME: ${{ github.repository }}
       BRANCH_NAME: ${{ github.ref_name }}
+      SHA_NAME: ${{ github.sha }}
       SEG_ID: "DT"
       UPWIND_CLIENT_ID: ${{ secrets.UPWIND_CLIENT_ID }}
       UPWIND_CLIENT_SECRET: ${{ secrets.UPWIND_CLIENT_SECRET }}
@@ -75,6 +76,7 @@ jobs:
           --full-details \
           --iac-parallelism=2 \
           --job-name=$SCAN_NAME \
+          --commit-sha="$SHA_NAME" \
           --repository="$REPO_NAME" \
           --scan-iac=true \
           --scan-sast=true \
@@ -106,6 +108,7 @@ jobs:
           --full-details \
           --iac-parallelism=2 \
           --job-name=$SCAN_NAME \
+          --commit-sha="$SHA_NAME" \
           --repository="$REPO_NAME" \
           --scan-iac=true \
           --scan-secrets=true \
