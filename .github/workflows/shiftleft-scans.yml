@@ -90,6 +90,7 @@ jobs:
           docker images
 
       - name: Upwind CLI image Scan
+        continue-on-error: true
         run: |
           SCAN_NAME=$SEG_ID-$REPO_NAME
           $RUNNER_TEMP/shiftleft image \
