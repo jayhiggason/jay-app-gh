@@ -43,6 +43,7 @@ jobs:
         run: |
           echo "REPO_NAME: " $REPO_NAME
           echo "BRANCH_NAME: " $BRANCH_NAME
+          echo "SHA_NAME: " $SHA_NAME
           echo "SEG_ID: " $SEG_ID
           echo "CONTAINER_NAME: " $CONTAINER_NAME
           echo "CONTAINER_TAG: " $CONTAINER_TAG
