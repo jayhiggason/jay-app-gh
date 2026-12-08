@@ -35,7 +35,7 @@ jobs:
       REPO_SOURCE: "GITHUB_ACTIONS"
       PIPELINE_NAME: ${{ github.workflow }}
       PIPELINE_RUN: ${{ github.run_id }}
-      PIPELINE_RUN_LINE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      PIPELINE_RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -53,7 +53,7 @@ jobs:
           echo "REPO_SOURCE: " $REPO_SOURCE
           echo "PIPELINE_NAME: " $PIPELINE_NAME
           echo "PIPELINE_RUN: " $PIPELINE_RUN
-          echo "PIPELINE_RUN_LINE: " $PIPELINE_RUN_LINE
+          echo "PIPELINE_RUN_LINK: " $PIPELINE_RUN_LINK
         
       - name: Display Step Variables
         run: |
@@ -86,6 +86,10 @@ jobs:
           --job-name=$SCAN_NAME \
           --commit-sha="$SHA_NAME" \
           --repository="$REPO_NAME" \
+          --source=$REPO_SOURCE \
+          --pipeline-name=$PIPELINE_NAME \
+          --pipeline-run-id=$PIPELINE_RUN \
+          --pipeline-run-link=$PIPELINE_RUN_LINK \
           --scan-iac=true \
           --scan-sast=true \
           --scan-secrets=true \
