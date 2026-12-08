@@ -32,7 +32,10 @@ jobs:
       REGISTRY: "docker.io"
       DOCKER_USER_NAME: ${{ secrets.DOCKER_USER_NAME }}
       DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-      
+      REPO_SOURCE: "GITHUB_ACTIONS"
+      PIPELINE_NAME: ${{ github.workflow }}
+      PIPELINE_RUN: ${{ github.run_id }}
+      PIPELINE_RUN_LINE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -47,7 +50,11 @@ jobs:
           echo "SEG_ID: " $SEG_ID
           echo "CONTAINER_NAME: " $CONTAINER_NAME
           echo "CONTAINER_TAG: " $CONTAINER_TAG
-
+          echo "REPO_SOURCE: " $REPO_SOURCE
+          echo "PIPELINE_NAME: " $PIPELINE_NAME
+          echo "PIPELINE_RUN: " $PIPELINE_RUN
+          echo "PIPELINE_RUN_LINE: " $PIPELINE_RUN_LINE
+        
       - name: Display Step Variables
         run: |
           SCAN_NAME=$SEG_ID-$REPO_NAME
