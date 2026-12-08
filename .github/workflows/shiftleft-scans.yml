@@ -36,6 +36,7 @@ jobs:
       PIPELINE_NAME: ${{ github.workflow }}
       PIPELINE_RUN: ${{ github.run_id }}
       PIPELINE_RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      GITHUB_INITIATOR: ${{ github.actor }}
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -54,6 +55,7 @@ jobs:
           echo "PIPELINE_NAME: " $PIPELINE_NAME
           echo "PIPELINE_RUN: " $PIPELINE_RUN
           echo "PIPELINE_RUN_LINK: " $PIPELINE_RUN_LINK
+          echo "GITHUB_INITIATOR: " $GITHUB_INITIATOR
         
       - name: Display Step Variables
         run: |
