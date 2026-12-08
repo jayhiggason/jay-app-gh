@@ -36,7 +36,7 @@ jobs:
       PIPELINE_NAME: ${{ github.workflow }}
       PIPELINE_RUN: ${{ github.run_id }}
       PIPELINE_RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      GITHUB_INITIATOR: ${{ github.actor }}
+      INITIATOR: ${{ github.actor }}
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -55,7 +55,7 @@ jobs:
           echo "PIPELINE_NAME: " $PIPELINE_NAME
           echo "PIPELINE_RUN: " $PIPELINE_RUN
           echo "PIPELINE_RUN_LINK: " $PIPELINE_RUN_LINK
-          echo "GITHUB_INITIATOR: " $GITHUB_INITIATOR
+          echo "INITIATOR: " $INITIATOR
         
       - name: Display Step Variables
         run: |
@@ -92,7 +92,7 @@ jobs:
           --pipeline-name=$PIPELINE_NAME \
           --pipeline-run-id=$PIPELINE_RUN \
           --pipeline-run-link=$PIPELINE_RUN_LINK \
-          --initiator=$GITHUB_INITIATOR \
+          --initiator=$INITIATOR \
           --scan-iac=true \
           --scan-sast=true \
           --scan-secrets=true \
@@ -129,7 +129,7 @@ jobs:
           --pipeline-name=$PIPELINE_NAME \
           --pipeline-run-id=$PIPELINE_RUN \
           --pipeline-run-link=$PIPELINE_RUN_LINK \
-          --initiator=$GITHUB_INITIATOR \
+          --initiator=$INITIATOR \
           --scan-iac=true \
           --scan-secrets=true \
           --max-severity="MEDIUM" \
