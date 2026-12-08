@@ -63,7 +63,6 @@ jobs:
       - name: Upwind CLI File Scan
         run: |
           SCAN_NAME=$SEG_ID-$REPO_NAME
-          ls -ralt $GITHUB_WORKSPACE
           $RUNNER_TEMP/shiftleft file \
           --filename=$GITHUB_WORKSPACE \
           --upwind-client-id="$UPWIND_CLIENT_ID" \
@@ -89,3 +88,27 @@ jobs:
           cd $GITHUB_WORKSPACE
           docker build -t $CONTAINER_NAME:$CONTAINER_TAG .
           docker images
+
+      - name: Upwind CLI image Scan
+
+        run: |
+          SCAN_NAME=$SEG_ID-$REPO_NAME
+          $RUNNER_TEMP/shiftleft image \
+          --docker-image="$CONTAINER_NAME:$CONTAINER_TAG" \
+          --docker-pull=false \
+          --upwind-client-id="$UPWIND_CLIENT_ID" \
+          --upwind-client-secret="$UPWIND_CLIENT_SECRET" \
+          --branch=$BRANCH_NAME \
+          --full-details \
+          --iac-parallelism=2 \
+          --job-name=$SCAN_NAME \
+          --repository="$REPO_NAME" \
+          --scan-iac=true \
+          --scan-secrets=true \
+          --max-severity="MEDIUM" \
+          --fail-on-scan-error \
+          --block-on=deploy_with_caution
+
+          RC=${?}
+          echo "UpWind scan returned RC=${RC}"
+
