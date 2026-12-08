@@ -87,5 +87,5 @@ jobs:
         run: |
           docker images
           cd $GITHUB_WORKSPACE
-          docker build -t $(CONTAINER_NAME):$(CONTAINER_TAG) .
+          docker build -t $CONTAINER_NAME:$CONTAINER_TAG .
           docker images
