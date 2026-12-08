@@ -122,6 +122,10 @@ jobs:
           --job-name=$SCAN_NAME \
           --commit-sha="$SHA_NAME" \
           --repository="$REPO_NAME" \
+          --source=$REPO_SOURCE \
+          --pipeline-name=$PIPELINE_NAME \
+          --pipeline-run-id=$PIPELINE_RUN \
+          --pipeline-run-link=$PIPELINE_RUN_LINK \
           --scan-iac=true \
           --scan-secrets=true \
           --max-severity="MEDIUM" \
