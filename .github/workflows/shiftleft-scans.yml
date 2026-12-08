@@ -82,3 +82,10 @@ jobs:
           --block-on=deploy_with_caution
           RC=${?}
           echo "UpWind scan returned RC=${RC}"
+
+      - name: Build Container Image
+        run: |
+          docker images
+          cd $GITHUB_WORKSPACE
+          docker build -t $(CONTAINER_NAME):$(CONTAINER_TAG) .
+          docker images
