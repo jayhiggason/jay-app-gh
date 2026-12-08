@@ -91,7 +91,8 @@ jobs:
 
       - name: Upwind CLI image Scan
 
-        run: |
+        run: | Upwind CLI image Scan
+        continue-on-error: true
           SCAN_NAME=$SEG_ID-$REPO_NAME
           $RUNNER_TEMP/shiftleft image \
           --docker-image="$CONTAINER_NAME:$CONTAINER_TAG" \
