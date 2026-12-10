@@ -4,7 +4,7 @@ name: Upwind SHIFTLEFT CI
 
 # Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
+  # Triggers the workflow on push or pull request events for all branches
   push:
   pull_request:
 
@@ -19,22 +19,23 @@ jobs:
     runs-on: ubuntu-latest
     
     env:
-      REPO_NAME: ${{ github.repository }}
       BRANCH_NAME: ${{ github.ref_name }}
-      SHA_NAME: ${{ github.sha }}
-      SEG_ID: "DT"
-      UPWIND_CLIENT_ID: ${{ secrets.UPWIND_CLIENT_ID }}
-      UPWIND_CLIENT_SECRET: ${{ secrets.UPWIND_CLIENT_SECRET }}
       CONTAINER_NAME: "jhiggason/jay-demo"
       CONTAINER_TAG: "latest"
-      REGISTRY: "docker.io"
-      DOCKER_USER_NAME: ${{ secrets.DOCKER_USER_NAME }}
       DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-      REPO_SOURCE: "GITHUB_ACTIONS"
+      DOCKER_USER_NAME: ${{ secrets.DOCKER_USER_NAME }}
+      INITIATOR: ${{ github.actor }}
       PIPELINE_NAME: ${{ github.workflow }}
       PIPELINE_RUN: ${{ github.run_id }}
       PIPELINE_RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      INITIATOR: ${{ github.actor }}
+      REGISTRY: "docker.io"
+      REPO_NAME: ${{ github.repository }}
+      REPO_SOURCE: "GITHUB_ACTIONS"
+      SEG_ID: "DT"
+      SHA_NAME: ${{ github.sha }}
+      UPWIND_CLIENT_ID: ${{ secrets.UPWIND_CLIENT_ID }}
+      UPWIND_CLIENT_SECRET: ${{ secrets.UPWIND_CLIENT_SECRET }}
+
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -43,17 +44,18 @@ jobs:
 
       - name: Display Job Variables
         run: |
-          echo "REPO_NAME: " $REPO_NAME
           echo "BRANCH_NAME: " $BRANCH_NAME
-          echo "SHA_NAME: " $SHA_NAME
-          echo "SEG_ID: " $SEG_ID
           echo "CONTAINER_NAME: " $CONTAINER_NAME
           echo "CONTAINER_TAG: " $CONTAINER_TAG
-          echo "REPO_SOURCE: " $REPO_SOURCE
+          echo "INITIATOR: " $INITIATOR
           echo "PIPELINE_NAME: " $PIPELINE_NAME
           echo "PIPELINE_RUN: " $PIPELINE_RUN
           echo "PIPELINE_RUN_LINK: " $PIPELINE_RUN_LINK
-          echo "INITIATOR: " $INITIATOR
+          echo "REGISTRY: " $REGISTRY
+          echo "REPO_NAME: " $REPO_NAME
+          echo "REPO_SOURCE: " $REPO_SOURCE
+          echo "SEG_ID: " $SEG_ID
+          echo "SHA_NAME: " $SHA_NAME
         
       - name: Display Step Variables
         run: |
