@@ -100,7 +100,10 @@ jobs:
           docker images
 
       - name: Upwind CLI Image Scan
+        ################################################################################
+        # remove continue-on-error command when you what the job to fail when issues are found
         continue-on-error: true
+        ################################################################################
         run: |
           SCAN_NAME=$SEG_ID-$REPO_NAME
           $RUNNER_TEMP/shiftleft image \
@@ -126,10 +129,6 @@ jobs:
           --upwind-client-secret="$UPWIND_CLIENT_SECRET"
           RC=${?}
           echo "Upwind scan returned RC=${RC}"
-          if [ ${RC} -ne 0 ]
-          then
-            echo "Unsuccessful exit code detected after Upwind scan: RC=${RC}"
-          fi
 
       - name: Container Registry login
         uses: docker/login-action@v4
