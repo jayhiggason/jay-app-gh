@@ -104,7 +104,7 @@ jobs:
         run: |
           SCAN_NAME=$SEG_ID-$REPO_NAME
           $RUNNER_TEMP/shiftleft image \
-          --block-on=deploy_with_caution\
+          --block-on=deploy_with_caution \
           --branch=$BRANCH_NAME \
           --commit-sha="$SHA_NAME" \
           --docker-image="$CONTAINER_NAME:$CONTAINER_TAG" \
