@@ -57,15 +57,6 @@ jobs:
           echo "SEG_ID: " $SEG_ID
           echo "SHA_NAME: " $SHA_NAME
         
-      - name: Display Step Variables
-        run: |
-          SCAN_NAME=$SEG_ID-$REPO_NAME
-          echo "SCAN_NAME: " $SCAN_NAME
-          OPSYS="$(uname -s | tr '[:upper:]' '[:lower:]')"
-          echo "OPSYS: " $OPSYS
-          OPSYSARCH="$([ "$(uname -m)" = "x86_64" ] && echo amd64 || echo arm64)"
-          echo "OPSYSARCH: " $OPSYSARCH
-
       - name: Upwind CLI install
         run: |
           OPSYS="$(uname -s | tr '[:upper:]' '[:lower:]')"
