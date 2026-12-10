@@ -36,10 +36,8 @@ jobs:
       UPWIND_CLIENT_ID: ${{ secrets.UPWIND_CLIENT_ID }}
       UPWIND_CLIENT_SECRET: ${{ secrets.UPWIND_CLIENT_SECRET }}
 
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      # Checks-out your repository under $GITHUB_WORKSPACE
       - uses: actions/checkout@v7
 
       - name: Display Job Variables
@@ -70,27 +68,27 @@ jobs:
         run: |
           SCAN_NAME=$SEG_ID-$REPO_NAME
           $RUNNER_TEMP/shiftleft file \
-          --filename=$GITHUB_WORKSPACE \
-          --upwind-client-id="$UPWIND_CLIENT_ID" \
-          --upwind-client-secret="$UPWIND_CLIENT_SECRET" \
+          --block-on=deploy_with_caution \
           --branch=$BRANCH_NAME \
+          --commit-sha="$SHA_NAME" \
+          --fail-on-scan-error \
+          --filename=$GITHUB_WORKSPACE \
           --full-details \
           --iac-parallelism=2 \
+          --initiator=$INITIATOR \
           --job-name=$SCAN_NAME \
-          --commit-sha="$SHA_NAME" \
-          --repository="$REPO_NAME" \
-          --source=$REPO_SOURCE \
+          --max-severity="MEDIUM" \
           --pipeline-name=$PIPELINE_NAME \
           --pipeline-run-id=$PIPELINE_RUN \
           --pipeline-run-link=$PIPELINE_RUN_LINK \
-          --initiator=$INITIATOR \
+          --repository="$REPO_NAME" \
           --scan-iac=true \
           --scan-sast=true \
-          --scan-secrets=true \
           --scan-sca=false \
-          --max-severity="MEDIUM" \
-          --fail-on-scan-error \
-          --block-on=deploy_with_caution
+          --scan-secrets=true \
+          --source=$REPO_SOURCE \
+          --upwind-client-id="$UPWIND_CLIENT_ID" \
+          --upwind-client-secret="$UPWIND_CLIENT_SECRET"
           RC=${?}
           echo "UpWind scan returned RC=${RC}"
 
@@ -106,27 +104,26 @@ jobs:
         run: |
           SCAN_NAME=$SEG_ID-$REPO_NAME
           $RUNNER_TEMP/shiftleft image \
+          --block-on=deploy_with_caution\
+          --branch=$BRANCH_NAME \
+          --commit-sha="$SHA_NAME" \
           --docker-image="$CONTAINER_NAME:$CONTAINER_TAG" \
           --docker-pull=false \
-          --upwind-client-id="$UPWIND_CLIENT_ID" \
-          --upwind-client-secret="$UPWIND_CLIENT_SECRET" \
-          --branch=$BRANCH_NAME \
+          --fail-on-scan-error \
           --full-details \
           --iac-parallelism=2 \
+          --initiator=$INITIATOR \
           --job-name=$SCAN_NAME \
-          --commit-sha="$SHA_NAME" \
-          --repository="$REPO_NAME" \
-          --source=$REPO_SOURCE \
+          --max-severity="MEDIUM" \
           --pipeline-name=$PIPELINE_NAME \
           --pipeline-run-id=$PIPELINE_RUN \
           --pipeline-run-link=$PIPELINE_RUN_LINK \
-          --initiator=$INITIATOR \
+          --repository="$REPO_NAME" \
           --scan-iac=true \
           --scan-secrets=true \
-          --max-severity="MEDIUM" \
-          --fail-on-scan-error \
-          --block-on=deploy_with_caution
-
+          --source=$REPO_SOURCE \
+          --upwind-client-id="$UPWIND_CLIENT_ID" \
+          --upwind-client-secret="$UPWIND_CLIENT_SECRET"
           RC=${?}
           echo "UpWind scan returned RC=${RC}"
 
@@ -143,6 +140,5 @@ jobs:
           echo "CONTAINER_NAME to push: $CONTAINER_NAME"
           echo "CONTAINER_TAG: $CONTAINER_TAG"
           docker push $CONTAINER_NAME:$CONTAINER_TAG
-
           RC=${?}
           echo "Docker Push returned RC=${RC}" 
